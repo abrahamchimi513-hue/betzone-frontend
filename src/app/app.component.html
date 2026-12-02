@@ -1,0 +1,155 @@
+<!-- Barre de progression + spinner global (déclenchés par l'intercepteur HTTP) -->
+@if (loading.isLoading()) {
+  <div class="topbar" role="progressbar" aria-label="Chargement"></div>
+  <div class="overlay" role="status" aria-live="polite">
+    <div class="overlay-box"><span class="spinner lg"></span><span>Chargement…</span></div>
+  </div>
+}
+
+<header class="header">
+  <div class="container header-in">
+    <button class="icon-btn burger" type="button" (click)="menuOpen.set(true)" aria-label="Ouvrir le menu"><app-icon name="menu" [size]="26" /></button>
+    <a class="logo" routerLink="/" aria-label="BetZone, accueil">Bet<span>Zone</span></a>
+
+    <nav class="nav-desktop" aria-label="Navigation principale">
+      @if (!auth.isAdmin()) {
+        <a routerLink="/" routerLinkActive="on" [routerLinkActiveOptions]="{ exact: true }">Matchs</a>
+      }
+      @if (auth.isParieur()) {
+        <a routerLink="/mes-paris" routerLinkActive="on">Mes paris</a>
+        <a routerLink="/favoris" routerLinkActive="on">Favoris</a>
+        <a routerLink="/portefeuille" routerLinkActive="on">Portefeuille</a>
+      }
+      @if (auth.isAdmin()) {
+        <a routerLink="/admin" routerLinkActive="on">Administration</a>
+      }
+    </nav>
+
+    <div class="grow"></div>
+
+    @if (auth.isLoggedIn()) {
+      @if (auth.isParieur()) {
+        <a class="balance" routerLink="/portefeuille" aria-label="Mon solde">
+          <small>Solde</small>
+          <b>{{ wallet.solde() === null ? '…' : (wallet.solde() | number: '1.2-2') }}</b>
+        </a>
+        <a class="avatar" routerLink="/profil" [attr.aria-label]="'Profil de ' + auth.nomComplet()">{{ initiales() }}</a>
+      } @else {
+        <span class="badge yellow hide-sm">ADMIN</span>
+        <span class="avatar">{{ initiales() }}</span>
+      }
+      <button class="btn sm light hide-sm" type="button" (click)="logout()"><app-icon name="log-out" [size]="16" /> Déconnexion</button>
+    } @else {
+      <a class="btn sm ghost-light" routerLink="/connexion"><app-icon name="log-in" [size]="16" /> <span class="hide-sm">Connexion</span></a>
+      <a class="btn sm yellow" routerLink="/inscription">S'inscrire</a>
+    }
+  </div>
+</header>
+
+<!-- Menu latéral (mobile) -->
+@if (menuOpen()) {
+  <div class="drawer-back" (click)="menuOpen.set(false)"></div>
+  <aside class="drawer" role="dialog" aria-label="Menu">
+    <div class="drawer-head">
+      <a class="logo" routerLink="/">Bet<span>Zone</span></a>
+      <button class="icon-btn" type="button" (click)="menuOpen.set(false)" aria-label="Fermer le menu"><app-icon name="x" [size]="22" /></button>
+    </div>
+    @if (auth.isLoggedIn()) {
+      <div class="drawer-user">
+        <span class="avatar big">{{ initiales() }}</span>
+        <div><b>{{ auth.nomComplet() }}</b><div class="small muted">{{ auth.user()?.email }}</div></div>
+      </div>
+    }
+    <nav class="drawer-nav">
+      @if (!auth.isAdmin()) { <a routerLink="/"><app-icon name="ball" [size]="18" /> Matchs</a> }
+      @if (auth.isParieur()) {
+        <a routerLink="/mes-paris"><app-icon name="ticket" [size]="18" /> Mes paris</a>
+        <a routerLink="/favoris"><app-icon name="star" [size]="18" /> Favoris</a>
+        <a routerLink="/portefeuille"><app-icon name="wallet" [size]="18" /> Portefeuille</a>
+        <a routerLink="/profil"><app-icon name="user" [size]="18" /> Mon profil</a>
+      }
+      @if (auth.isAdmin()) {
+        <a routerLink="/admin/tableau-de-bord"><app-icon name="dashboard" [size]="18" /> Tableau de bord</a>
+        <a routerLink="/admin/matchs"><app-icon name="ball" [size]="18" /> Matchs</a>
+        <a routerLink="/admin/catalogue"><app-icon name="folder" [size]="18" /> Catalogue</a>
+        <a routerLink="/admin/utilisateurs"><app-icon name="users" [size]="18" /> Utilisateurs</a>
+        <a routerLink="/admin/paris"><app-icon name="ticket" [size]="18" /> Paris</a>
+      }
+      @if (!auth.isLoggedIn()) {
+        <a routerLink="/connexion"><app-icon name="log-in" [size]="18" /> Connexion</a>
+        <a routerLink="/inscription"><app-icon name="user-plus" [size]="18" /> Inscription</a>
+      }
+    </nav>
+    @if (auth.isLoggedIn()) {
+      <button class="btn light block" type="button" (click)="logout()"><app-icon name="log-out" [size]="18" /> Se déconnecter</button>
+    }
+    <p class="small muted drawer-foot">Crédits virtuels uniquement — aucun argent réel. Jouez avec modération.</p>
+  </aside>
+}
+
+<div class="shell" [class.with-slip]="showSlip()">
+  <main class="main" id="contenu">
+    <router-outlet />
+  </main>
+
+  @if (showSlip()) {
+    <aside class="slip-aside" aria-label="Coupon de paris">
+      <div class="card">
+        <div class="card-title"><h3 class="title"><app-icon name="ticket" [size]="20" /> Coupon</h3></div>
+        @if (slip.selection()) {
+          <app-bet-form />
+        } @else {
+          <p class="muted small center" style="padding:14px 0">Cliquez sur une cote pour ajouter une sélection à votre coupon.</p>
+        }
+      </div>
+    </aside>
+  }
+</div>
+
+<app-footer />
+
+<!-- Coupon mobile : barre flottante + feuille modale -->
+@if (showSlip() && slip.selection(); as s) {
+  <button class="slip-fab" type="button" (click)="slip.openSheet()">
+    <span class="count">1</span>
+    <span class="grow">Voir mon coupon · cote <b>{{ s.cote | number: '1.2-2' }}</b></span>
+    <app-icon name="chevron-up" [size]="20" />
+  </button>
+}
+@if (slip.sheetOpen() && slip.selection()) {
+  <div class="modal-back sheet-only" (click)="slip.closeSheet()">
+    <div class="modal" (click)="$event.stopPropagation()" role="dialog" aria-label="Coupon de paris">
+      <div class="row between"><h2 class="title"><app-icon name="ticket" [size]="20" /> Mon coupon</h2><button class="icon-btn dark-x" type="button" (click)="slip.closeSheet()" aria-label="Fermer"><app-icon name="x" [size]="22" /></button></div>
+      <app-bet-form (fermer)="slip.closeSheet()" />
+    </div>
+  </div>
+}
+
+<!-- Navigation basse (mobile) -->
+<nav class="bottom-nav" aria-label="Navigation mobile">
+  @if (auth.isAdmin()) {
+    <a routerLink="/admin/tableau-de-bord" routerLinkActive="on"><app-icon name="dashboard" [size]="22" />Bord</a>
+    <a routerLink="/admin/matchs" routerLinkActive="on"><app-icon name="ball" [size]="22" />Matchs</a>
+    <a routerLink="/admin/catalogue" routerLinkActive="on"><app-icon name="folder" [size]="22" />Catalogue</a>
+    <a routerLink="/admin/utilisateurs" routerLinkActive="on"><app-icon name="users" [size]="22" />Users</a>
+    <a routerLink="/admin/paris" routerLinkActive="on"><app-icon name="ticket" [size]="22" />Paris</a>
+  } @else {
+    <a routerLink="/" routerLinkActive="on" [routerLinkActiveOptions]="{ exact: true }"><app-icon name="ball" [size]="22" />Matchs</a>
+    @if (auth.isParieur()) {
+      <a routerLink="/mes-paris" routerLinkActive="on"><app-icon name="ticket" [size]="22" />Paris</a>
+      <a routerLink="/favoris" routerLinkActive="on"><app-icon name="star" [size]="22" />Favoris</a>
+      <a routerLink="/portefeuille" routerLinkActive="on"><app-icon name="wallet" [size]="22" />Solde</a>
+      <a routerLink="/profil" routerLinkActive="on"><app-icon name="user" [size]="22" />Profil</a>
+    } @else {
+      <a routerLink="/connexion" routerLinkActive="on"><app-icon name="log-in" [size]="22" />Connexion</a>
+      <a routerLink="/inscription" routerLinkActive="on"><app-icon name="user-plus" [size]="22" />Inscription</a>
+    }
+  }
+</nav>
+
+<!-- Notifications -->
+<div class="toasts" aria-live="polite">
+  @for (t of toast.toasts(); track t.id) {
+    <div class="toast" [class]="'toast ' + t.type" (click)="toast.dismiss(t.id)">{{ t.text }}</div>
+  }
+</div>

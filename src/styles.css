@@ -1,0 +1,217 @@
+/* ============ BetZone — styles globaux (mobile-first) ============ */
+:root {
+  --green-900: #082a1e;
+  --green-800: #0e3b2b;
+  --green-700: #14513b;
+  --green-600: #1a6b4e;
+  --green-500: #1fa56b;
+  --green-400: #2fd085;
+  --yellow: #ffc400;
+  --yellow-dark: #e6b000;
+  --bg: #eef1ef;
+  --card: #ffffff;
+  --text: #17231d;
+  --muted: #66756d;
+  --line: #e1e7e3;
+  --danger: #d93a3a;
+  --warn: #f08c00;
+  --info: #2b7bd6;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(8, 42, 30, .08), 0 4px 14px rgba(8, 42, 30, .06);
+  --header-h: 56px;
+  --bottom-h: 58px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 15px; line-height: 1.45; -webkit-tap-highlight-color: transparent;
+}
+h1, h2, h3, h4 { margin: 0 0 .5em; line-height: 1.2; }
+h1 { font-size: 1.5rem; } h2 { font-size: 1.2rem; } h3 { font-size: 1rem; }
+p { margin: 0 0 .8em; }
+a { color: var(--green-600); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { max-width: 100%; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+
+/* ---------- Mise en page ---------- */
+.container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 12px; }
+.page { padding: 14px 0 28px; }
+.stack > * + * { margin-top: 12px; }
+.row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.row.between { justify-content: space-between; }
+.grow { flex: 1 1 auto; }
+.muted { color: var(--muted); }
+.small { font-size: .85rem; }
+.center { text-align: center; }
+.right { text-align: right; }
+.hide-sm { display: none; }
+.grid { display: grid; gap: 12px; }
+.grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.grid.stats { grid-template-columns: repeat(2, 1fr); }
+
+/* ---------- Cartes ---------- */
+.card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px; }
+.card.flush { padding: 0; overflow: hidden; }
+.card-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 42px; padding: 0 16px; border: 0; border-radius: 10px;
+  background: var(--green-500); color: #fff; font-weight: 700; transition: filter .15s, transform .05s;
+  text-decoration: none; white-space: nowrap;
+}
+.btn:hover { filter: brightness(1.07); text-decoration: none; }
+.btn:active { transform: scale(.98); }
+.btn[disabled] { opacity: .55; cursor: not-allowed; filter: none; }
+.btn.yellow { background: var(--yellow); color: #1b1b1b; }
+.btn.dark { background: var(--green-800); }
+.btn.ghost { background: transparent; color: var(--green-600); border: 1.5px solid var(--green-500); }
+.btn.danger { background: var(--danger); }
+.btn.light { background: #e8eeea; color: var(--text); }
+.btn.sm { min-height: 34px; padding: 0 12px; font-size: .85rem; border-radius: 8px; }
+.btn.block { width: 100%; }
+.icon-btn {
+  width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center;
+  border: 0; background: transparent; color: inherit; border-radius: 50%; font-size: 1.25rem;
+}
+.icon-btn:hover { background: rgba(255, 255, 255, .12); }
+
+/* ---------- Spinners ---------- */
+.spinner {
+  width: 18px; height: 18px; border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, .35); border-top-color: currentColor;
+  animation: spin .7s linear infinite; flex: none;
+}
+.spinner.dark { border-color: rgba(0, 0, 0, .12); border-top-color: var(--green-500); }
+.spinner.lg { width: 46px; height: 46px; border-width: 5px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.block-loader { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 40px 0; color: var(--muted); }
+
+/* ---------- Badges ---------- */
+.badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .75rem; font-weight: 700; background: #e8eeea; color: var(--text); }
+.badge.green { background: #d8f5e6; color: #0b6a3d; }
+.badge.red { background: #fde0e0; color: #a82525; }
+.badge.yellow { background: #fff1c2; color: #7a5a00; }
+.badge.blue { background: #dcebfb; color: #1b5ca3; }
+.badge.gray { background: #e8eeea; color: #4b5a52; }
+
+/* ---------- Formulaires ---------- */
+.field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+.field label { font-weight: 600; font-size: .88rem; }
+.input, select.input {
+  width: 100%; min-height: 44px; padding: 0 12px; border: 1.5px solid var(--line);
+  border-radius: 10px; background: #fff; transition: border-color .15s, box-shadow .15s;
+}
+.input:focus { outline: none; border-color: var(--green-500); box-shadow: 0 0 0 3px rgba(31, 165, 107, .18); }
+.input.invalid, .field.invalid .input { border-color: var(--danger); }
+.field-error { color: var(--danger); font-size: .8rem; }
+.alert { padding: 10px 12px; border-radius: 10px; font-size: .9rem; margin-bottom: 12px; }
+.alert.error { background: #fde8e8; color: #9b1c1c; }
+.alert.success { background: #def7ea; color: #0b6a3d; }
+.alert.info { background: #e3effc; color: #1b5ca3; }
+
+/* ---------- Onglets / filtres ---------- */
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 6px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--line);
+  background: #fff; font-weight: 600; font-size: .88rem; color: var(--text);
+}
+.chip.active { background: var(--green-800); border-color: var(--green-800); color: #fff; }
+
+/* ---------- Boutons de cotes (style bookmaker) ---------- */
+.odds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.odd {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  min-height: 48px; padding: 4px 6px; border: 0; border-radius: 8px;
+  background: #f1f4f2; color: var(--text); transition: background .12s, transform .05s;
+}
+.odd small { font-size: .68rem; color: var(--muted); font-weight: 600; }
+.odd b { font-size: 1rem; color: var(--green-700); font-variant-numeric: tabular-nums; }
+.odd:hover { background: #e4ece7; }
+.odd.selected { background: var(--yellow); }
+.odd.selected small, .odd.selected b { color: #1b1b1b; }
+.odd[disabled] { opacity: .5; cursor: not-allowed; }
+
+/* ---------- Tableaux ---------- */
+.table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table.table { width: 100%; border-collapse: collapse; min-width: 560px; }
+.table th { text-align: left; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--line); background: #f7f9f8; }
+.table td { padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.table tr:last-child td { border-bottom: 0; }
+
+/* ---------- États vides, squelettes ---------- */
+.empty { text-align: center; padding: 38px 16px; color: var(--muted); }
+.empty .big { display: flex; justify-content: center; margin-bottom: 10px; color: var(--green-500); opacity: .85; }
+.empty h3 { color: var(--text); }
+.skeleton {
+  background: linear-gradient(90deg, #e6ece8 25%, #f3f6f4 37%, #e6ece8 63%);
+  background-size: 400% 100%; animation: shimmer 1.3s ease infinite; border-radius: 8px;
+}
+@keyframes shimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+
+/* ---------- Pagination ---------- */
+.pager { display: flex; justify-content: center; align-items: center; gap: 12px; padding: 12px 0; }
+
+/* ---------- Modale ---------- */
+.modal-back {
+  position: fixed; inset: 0; z-index: 900; background: rgba(5, 20, 14, .6);
+  display: flex; align-items: flex-end; justify-content: center; animation: fade .15s ease;
+}
+.modal {
+  width: 100%; max-height: 92vh; overflow-y: auto; background: #fff; border-radius: 18px 18px 0 0;
+  padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); animation: up .2s ease;
+}
+.modal h2 { margin-bottom: 14px; }
+.modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 8px; flex-wrap: wrap; }
+@keyframes fade { from { opacity: 0; } }
+@keyframes up { from { transform: translateY(40px); opacity: 0; } }
+
+/* ---------- Utilitaires de couleur ---------- */
+.win { color: #0b8a4d; font-weight: 700; }
+.lose { color: var(--danger); font-weight: 700; }
+
+/* ---------- Tablette ≥ 640px ---------- */
+@media (min-width: 640px) {
+  .container { padding: 0 18px; }
+  .hide-sm { display: initial; }
+  .grid.stats { grid-template-columns: repeat(3, 1fr); }
+  .modal-back { align-items: center; }
+  .modal { max-width: 520px; border-radius: 18px; }
+  .modal.wide { max-width: 680px; }
+}
+
+/* ---------- Ordinateur ≥ 900px ---------- */
+@media (min-width: 900px) {
+  body { font-size: 15.5px; }
+  .grid.stats { grid-template-columns: repeat(5, 1fr); }
+  .page { padding-bottom: 40px; }
+}
+
+/* ---------- Accessibilité : mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .spinner { animation-duration: 1.6s !important; }
+}
+
+/* Le coupon latéral gère déjà les marges : on évite le double padding */
+@media (min-width: 1100px) {
+  .shell.with-slip .container { padding: 0; }
+}
+
+/* ---------- Icônes et titres ---------- */
+.title { display: flex; align-items: center; gap: 10px; }
+.title app-icon { color: var(--green-600); }
+.back { display: inline-flex; align-items: center; gap: 4px; }
+.big-ic { width: 96px; height: 96px; margin: 0 auto 14px; border-radius: 50%; background: #e3f3ea; color: var(--green-600); display: flex; align-items: center; justify-content: center; }
+.big-ic.danger { background: #fde0e0; color: var(--danger); }
+.btn app-icon, .chip app-icon { margin-right: 2px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; }
